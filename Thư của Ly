@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thư Valentine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#fff6f8;
+      --bg2:#fff;
+      --card:#ffffffcc;
+      --ink:#1f2430;
+      --muted:#5b6373;
+      --line:#f0d8df;
+      --accent:#c45a72;
+      --accent2:#8f3f56;
+      --shadow: 0 18px 45px rgba(31,36,48,.10);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(900px 420px at 15% 0%, #ffd7e0 0%, transparent 55%),
+        radial-gradient(900px 420px at 85% 0%, #ffe2e9 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* subtle hearts (very light) */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.12;
+      filter: blur(.2px);
+      background-image:
+        radial-gradient(circle at 12px 10px, rgba(196,90,114,.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 22px 10px, rgba(196,90,114,.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 17px 18px, rgba(196,90,114,.35) 0 2px, transparent 3px);
+      background-size: 46px 46px;
+      background-position: 0 0;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,.2), transparent);
+    }
+
+    .wrap{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+      position:relative;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin: 10px 0 16px;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .title{
+      font-family: "Playfair Display", serif;
+      font-weight:600;
+      letter-spacing:.2px;
+      font-size: clamp(26px, 4vw, 40px);
+      margin:0;
+    }
+
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size: 14px;
+    }
+
+    .pill{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      background: #ffffffb8;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(31,36,48,.06);
+      backdrop-filter: blur(6px);
+      height: fit-content;
+    }
+
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      padding:8px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      user-select:none;
+    }
+    .btn:hover{ border-color:#e6b9c6; background:#fff7fa; }
+    .btn:active{ transform: scale(.98); }
+
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, #d16a83, #b24d66);
+      color:#fff;
+    }
+    .btn.primary:hover{ filter: brightness(1.03); }
+    .btn.primary:active{ transform: scale(.98); }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      overflow:hidden;
+    }
+
+    .card-top{
+      padding:16px 16px 0;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap: wrap;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      padding:6px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      background:#ffffffb8;
+    }
+    .tab{
+      padding:8px 12px;
+      border-radius: 999px;
+      border:0;
+      cursor:pointer;
+      background:transparent;
+      font-weight:700;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .tab.active{
+      background:#fff;
+      color:var(--accent2);
+      box-shadow: 0 10px 20px rgba(31,36,48,.06);
+      border:1px solid #f0c8d2;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size: 13px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .dot{ width:5px; height:5px; border-radius:99px; background:#d7a7b4; display:inline-block; }
+
+    .letter{
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .content{
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 15.5px;
+      margin: 0;
+    }
+
+    .signature{
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #eac5cf;
+      color: var(--muted);
+      font-size: 13px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: #1f2430;
+      color:#fff;
+      padding:10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align:center;
+      opacity:.9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1 class="title">Thư của Tùng ✉️</h1>
+        <p class="subtitle">Một trang nhỏ — mở ra là thấy “Valentine nhẹ nhàng” 😄</p>
+      </div>
+
+      <div class="pill">
+        <button class="btn primary" id="copyBtn">Copy thư</button>
+        <button class="btn" id="printBtn">In / Save PDF</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-top">
+        <div class="tabs" role="tablist" aria-label="Chọn ngôn ngữ">
+          <button class="tab active" id="tabRu" role="tab" aria-selected="true">Русский</button>
+          <button class="tab" id="tabVi" role="tab" aria-selected="false">Tiếng Việt</button>
+        </div>
+
+        <div class="meta">
+          <span class="dot"></span>
+          <span id="dateText"></span>
+        </div>
+      </div>
+
+      <div class="letter">
+        <p class="content" id="letterText"></p>
+
+        <div class="signature">
+          <span>— được viết bằng tất cả sự nhớ 🫶</span>
+          <span>💗</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Tip: gửi link này cho Ly, mở bằng điện thoại vẫn đẹp.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Đã copy ✅</div>
+
+  <script>
+    const ru = `Моей Ли,
+
+Вот так незаметно мы снова вместе прошли ещё больше одного месяца отношений на расстоянии. Время летит так быстро… Я лишь надеюсь, что время от сегодняшнего дня до нашей встречи тоже пролетит так же стремительно, чтобы я смог быть рядом с моей любимой Ли.
+
+В этот День святого Валентина я надеюсь, что с каждым днём мы будем любить друг друга всё больше, будем рядом очень-очень долго и создадим вместе как можно больше воспоминаний. Я знаю, что говорю это каждый раз, но всё равно хочу повторить: спасибо тебе за то, что ты всегда здесь, рядом со мной — будь мы далеко или близко, в радости или в грусти, как бы ни было, ты всегда со мной.
+
+Я очень хочу увидеть тебя как можно скорее, и ты всегда будешь моей Валентинкой.
+
+Всегда люблю тебя ещё сильнее,
+Тунг`;
+
+    const vi = `Gửi Ly của anh,
+Thế là thoắng cái, mình đã lại cùng nhau đi tiếp qua hơn 1 tháng yêu xa rùi. Nhanh thật đấy, anh chỉ mong thời gian từ giờ đến lúc chúng ta gặp nhau cũng sẽ trôi nhanh như vậy, để anh có thể ở bên cạnh Ly yêu của anh. Dịp Valentine này, anh hi vọng mỗi ngày trôi qua, ta sẽ yêu nhau nhiều hơn, ở bên nhau thật lâu là lâu, có với nhau thật nhiều kỉ niệm. Anh biết lần nào anh cũng nói điều này, nhưng anh vẫn muốn nhắc lại. Cảm ơn em vì đã luôn ở đây, bên cạnh anh, dù xa hay gần, dù vui hay buồn, dù như nào đi nữa, vẫn luôn có em bên cạnh.
+Anh mong được gặp em sớm nhất có thể và em sẽ luôn là Valentine của anh.
+Luôn yêu em nhiều hơn,
+Tùng`;
+
+    const letterText = document.getElementById('letterText');
+    const tabRu = document.getElementById('tabRu');
+    const tabVi = document.getElementById('tabVi');
+
+    function setActive(lang){
+      const isRu = lang === 'ru';
+      tabRu.classList.toggle('active', isRu);
+      tabVi.classList.toggle('active', !isRu);
+      tabRu.setAttribute('aria-selected', isRu ? 'true':'false');
+      tabVi.setAttribute('aria-selected', !isRu ? 'true':'false');
+      letterText.textContent = isRu ? ru : vi;
+    }
+
+    tabRu.addEventListener('click', () => setActive('ru'));
+    tabVi.addEventListener('click', () => setActive('vi'));
+
+    // set date (Europe/Amsterdam-friendly, but will use user's device locale)
+    const d = new Date();
+    const dateText = document.getElementById('dateText');
+    dateText.textContent = d.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
+
+    // copy
+    const toast = document.getElementById('toast');
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 1400);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      try{
+        const text = letterText.textContent;
+        await navigator.clipboard.writeText(text);
+        showToast('Đã copy ✅');
+      }catch(e){
+        showToast('Copy không được 😅');
+      }
+    });
+
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // default
+    setActive('ru');
+  </script>
+</body>
+</html>
